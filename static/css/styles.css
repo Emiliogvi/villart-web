@@ -1,0 +1,18 @@
+body {
+    margin: 0;
+    background-color: #f5f0e8;
+    color: #252a24;
+    font-family: system-ui, sans-serif;
+}
+
+main {
+    max-width: 48rem;
+    margin-inline: auto;
+    padding: 4rem 1.25rem;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+    line-height: 1.05;
+}
