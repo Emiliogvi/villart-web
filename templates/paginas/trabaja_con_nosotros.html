@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% load static villart %}
+
+{% block titulo %}Trabaja con nosotros — Villart{% endblock %}
+{% block descripcion %}¿Quieres trabajar con Villart? Buscamos artistas, artesanos y vendedores que quieran crecer con una marca hecha a mano en Bucaramanga.{% endblock %}
+{% block whatsapp_flotante %}{% whatsapp_url 'Hola, Villart. Me gustaría trabajar con ustedes.' %}{% endblock %}
+
+{% block contenido %}
+<section class="proceso pagina-intro" aria-labelledby="titulo-trabaja">
+    <div class="proceso-texto">
+        <nav class="migas" aria-label="Ruta">
+            <a href="{% url 'paginas:inicio' %}">Inicio</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Trabaja con nosotros</span>
+        </nav>
+        <p class="antetitulo">Únete al taller</p>
+        <h1 id="titulo-trabaja">¿Quieres trabajar <span class="palabras-destacadas">con nosotros</span>?</h1>
+        <p>
+            Villart crece gracias a manos talentosas. Si te apasiona el arte,
+            el cuero o las ventas, nos encantaría conocerte.
+        </p>
+        <div class="acciones">
+            <a class="boton-portada"
+               href="{% whatsapp_url 'Hola, Villart. Me gustaría trabajar con ustedes. Mi nombre es ' %}">
+                Envíanos tu perfil
+            </a>
+        </div>
+    </div>
+
+    <img class="proceso-foto"
+         src="{% static 'img/proceso-villart.webp' %}" width="1448" height="1086"
+         alt="Artesana trabajando en el taller de Villart" fetchpriority="high">
+</section>
+
+<section class="colecciones" aria-labelledby="titulo-perfiles">
+    <div class="encabezado-seccion">
+        <h2 id="titulo-perfiles">A quién <span class="palabras-destacadas">buscamos</span></h2>
+    </div>
+    <ul class="tarjetas-grid">
+        <li class="tarjeta">
+            <span class="sello-icono" aria-hidden="true">✿</span>
+            <h3>Artistas y pintores</h3>
+            <p>Personas con buen pulso y experiencia pintando sobre cuero, tela u otros materiales.</p>
+        </li>
+        <li class="tarjeta">
+            <span class="sello-icono" aria-hidden="true">✦</span>
+            <h3>Marroquinería y calzado</h3>
+            <p>Manos expertas en corte, costura y armado de bolsos y zapatos.</p>
+        </li>
+        <li class="tarjeta">
+            <span class="sello-icono" aria-hidden="true">❀</span>
+            <h3>Ventas y distribución</h3>
+            <p>Asesoras, revendedores y tiendas que quieran llevar Villart a su ciudad.</p>
+        </li>
+        <li class="tarjeta">
+            <span class="sello-icono" aria-hidden="true">❦</span>
+            <h3>Fotografía y redes</h3>
+            <p>Creadores de contenido que quieran mostrar el arte de nuestras piezas.</p>
+        </li>
+    </ul>
+</section>
+
+<section class="proceso personalizacion" aria-labelledby="titulo-como-trabaja">
+    <div class="proceso-texto">
+        <p class="antetitulo">Cómo postularte</p>
+        <h2 id="titulo-como-trabaja">Cuéntanos <span class="palabras-destacadas">de ti</span></h2>
+        <ol class="pasos">
+            <li>Escríbenos con tu nombre, ciudad y a qué te dedicas.</li>
+            <li>Envíanos fotos de tu trabajo o tu portafolio.</li>
+            <li>Revisamos tu perfil y te contactamos.</li>
+        </ol>
+        <div class="acciones">
+            <a class="boton-portada"
+               href="{% whatsapp_url 'Hola, Villart. Me gustaría trabajar con ustedes. Mi nombre es ' %}">
+                Postúlate por WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <img class="proceso-foto"
+         src="{% static 'img/personalizacion.webp' %}" width="1536" height="1024"
+         alt="Pieza personalizada pintada a mano en el taller de Villart" loading="lazy">
+</section>
+{% endblock %}

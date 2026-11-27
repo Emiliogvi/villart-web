@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static villart %}
+
+{% block titulo %}Ventas al por mayor — Villart{% endblock %}
+{% block descripcion %}Compra calzado, bolsos y accesorios de cuero pintados a mano al por mayor para tu tienda o emprendimiento. Villart, Bucaramanga.{% endblock %}
+{% block whatsapp_flotante %}{% whatsapp_url 'Hola, Villart. Me interesa comprar al por mayor.' %}{% endblock %}
+
+{% block contenido %}
+<section class="proceso pagina-intro" aria-labelledby="titulo-mayor">
+    <div class="proceso-texto">
+        <nav class="migas" aria-label="Ruta">
+            <a href="{% url 'paginas:inicio' %}">Inicio</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Ventas al por mayor</span>
+        </nav>
+        <p class="antetitulo">Para tiendas y emprendedores</p>
+        <h1 id="titulo-mayor">Ventas al <span class="palabras-destacadas">por mayor</span></h1>
+        <p>
+            Lleva piezas pintadas a mano a tu tienda, boutique o emprendimiento.
+            Te ofrecemos precios especiales por volumen en calzado, bolsos y accesorios.
+        </p>
+        <div class="acciones">
+            <a class="boton-portada"
+               href="{% whatsapp_url 'Hola, Villart. Me interesa comprar al por mayor. ¿Me pueden enviar el catálogo y los precios?' %}">
+                Pide el catálogo mayorista
+            </a>
+            <a class="boton-secundario" href="{% url 'catalogo:todos' %}">Ver productos</a>
+        </div>
+    </div>
+
+    <img class="proceso-foto"
+         src="{% static 'img/coleccion-bolsos.webp' %}"
+         alt="Bolsos de Villart pintados a mano" fetchpriority="high">
+</section>
+
+<section class="colecciones" aria-labelledby="titulo-beneficios">
+    <div class="encabezado-seccion">
+        <h2 id="titulo-beneficios">¿Por qué <span class="palabras-destacadas">Villart</span>?</h2>
+    </div>
+    <ul class="tarjetas-grid">
+        <li class="tarjeta">
+            <span class="sello-icono" aria-hidden="true">✿</span>
+            <h3>Precios por volumen</h3>
+            <p>Mientras más piezas pidas, mejor precio por unidad.</p>
+        </li>
+        <li class="tarjeta">
+            <span class="sello-icono" aria-hidden="true">✦</span>
+            <h3>Hecho a mano</h3>
+            <p>Cada pieza se pinta a mano en nuestro taller de Bucaramanga. Nada de estampados.</p>
+        </li>
+        <li class="tarjeta">
+            <span class="sello-icono" aria-hidden="true">❀</span>
+            <h3>Catálogo o por encargo</h3>
+            <p>Elige diseños de nuestro catálogo o pídenos una línea con los motivos que buscas.</p>
+        </li>
+        <li class="tarjeta">
+            <span class="sello-icono" aria-hidden="true">❦</span>
+            <h3>Atención directa</h3>
+            <p>Hablas directamente con el taller para tiempos de entrega, tallas y colores.</p>
+        </li>
+    </ul>
+</section>
+
+<section class="proceso personalizacion" aria-labelledby="titulo-como-mayor">
+    <div class="proceso-texto">
+        <p class="antetitulo">Así funciona</p>
+        <h2 id="titulo-como-mayor">Tu pedido en <span class="palabras-destacadas">tres pasos</span></h2>
+        <ol class="pasos">
+            <li>Escríbenos qué productos y cantidades te interesan.</li>
+            <li>Te enviamos el catálogo mayorista con precios.</li>
+            <li>Confirmas tu pedido y acordamos la fecha de entrega.</li>
+        </ol>
+        <p>Ideal para boutiques, tiendas de regalos, ventas por catálogo, eventos y regalos corporativos.</p>
+        <div class="acciones">
+            <a class="boton-portada"
+               href="{% whatsapp_url 'Hola, Villart. Quiero cotizar un pedido al por mayor.' %}">
+                Cotiza tu pedido por WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <img class="proceso-foto"
+         src="{% static 'img/combos.webp' %}"
+         alt="Conjunto de bolso y zapatos de Villart" loading="lazy">
+</section>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% load villart %}
+
+{% block titulo %}{{ producto.nombre }} — Villart{% endblock %}
+{% block descripcion %}{{ producto.descripcion|default:"Pieza pintada a mano por Villart en Bucaramanga."|truncatechars:155 }}{% endblock %}
+
+{% block whatsapp_flotante %}{% whatsapp_url mensaje_whatsapp %}{% endblock %}
+
+{% block contenido %}
+<section class="catalogo">
+    <nav class="migas" aria-label="Ruta">
+        <a href="{% url 'paginas:inicio' %}">Inicio</a>
+        <span aria-hidden="true">/</span>
+        {% if producto.categoria.padre %}
+            <a href="{{ producto.categoria.padre.get_absolute_url }}">{{ producto.categoria.padre.nombre }}</a>
+            <span aria-hidden="true">/</span>
+        {% endif %}
+        <a href="{{ producto.categoria.get_absolute_url }}">{{ producto.categoria.nombre }}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">{{ producto.nombre }}</span>
+    </nav>
+
+    <div class="producto-detalle">
+        <div class="galeria" data-galeria>
+            {% with imagenes=producto.imagenes.all %}
+                {% if imagenes %}
+                    <div class="marco-foto galeria-principal">
+                        <img src="{{ imagenes.0.imagen.url }}" alt="{{ imagenes.0.texto_alternativo|default:producto.nombre }}" data-galeria-principal>
+                    </div>
+                    {% if imagenes|length > 1 %}
+                        <ul class="galeria-miniaturas">
+                            {% for foto in imagenes %}
+                                <li>
+                                    <button type="button" data-galeria-foto="{{ foto.imagen.url }}"
+                                            data-galeria-alt="{{ foto.texto_alternativo|default:producto.nombre }}"
+                                            {% if forloop.first %}aria-current="true"{% endif %}>
+                                        <img src="{{ foto.imagen.url }}" alt="Ver foto {{ forloop.counter }}" loading="lazy">
+                                    </button>
+                                </li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <div class="producto-info">
+            <p class="antetitulo">{{ producto.categoria.nombre }} · Ref. {{ producto.referencia }}</p>
+            <h1>{{ producto.nombre }}</h1>
+            <p class="precio precio-grande">{% if producto.precio %}{{ producto.precio|pesos }}{% else %}Precio a consultar{% endif %}</p>
+            <p class="estado estado-{{ producto.estado }}">{{ producto.get_estado_display }}</p>
+
+            {% if producto.descripcion %}
+                <div class="producto-descripcion">{{ producto.descripcion|linebreaks }}</div>
+            {% endif %}
+
+            <a class="boton-portada boton-ancho"
+               href="{% whatsapp_url mensaje_whatsapp %}">
+                {% if producto.estado == "agotado" %}Preguntar si la pueden hacer de nuevo{% else %}Pedir por WhatsApp{% endif %}
+            </a>
+
+            <ul class="producto-notas">
+                <li>Pintado a mano: cada pieza puede tener pequeñas variaciones que la hacen única.</li>
+                <li>¿Quieres otros colores o un diseño propio? Pregúntanos por la versión personalizada.</li>
+            </ul>
+        </div>
+    </div>
+
+    {% if relacionados %}
+        <h2 class="subtitulo">También te puede <span class="palabras-destacadas">gustar</span></h2>
+        <ul class="productos-grid">
+            {% for producto in relacionados %}
+                {% include "catalogo/_tarjeta_producto.html" %}
+            {% endfor %}
+        </ul>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,9 +1,137 @@
 {% extends "base.html" %}
-
-{% block titulo %}Villart — Hecho a mano{% endblock %}
+{% load static villart %}
 
 {% block contenido %}
-    <p>Villart · Hecho a mano</p>
-    <h1>Arte que llevas contigo</h1>
-    <p>Calzado, bolsos y prendas intervenidos a mano en Bucaramanga.</p>
+<section class="portada" aria-labelledby="titulo-portada">
+    <div class="portada-texto">
+        <p class="antetitulo">Hecho a mano en Bucaramanga</p>
+        <h1 id="titulo-portada">
+            Arte que <span class="palabras-destacadas">llevas contigo</span>
+        </h1>
+        <p>Calzado, bolsos y prendas de cuero pintados a mano, pincelada a pincelada. Cada pieza es única.</p>
+        <div class="acciones">
+            <a class="boton-portada" href="{% url 'catalogo:todos' %}">Ver la tienda</a>
+            <a class="boton-secundario" href="#personalizacion">Pide tu diseño</a>
+        </div>
+    </div>
+
+    <img class="portada-foto"
+         src="{% static 'img/portada-villart.webp' %}" width="1448" height="1086"
+         alt="Pieza de Villart pintada a mano" fetchpriority="high">
+</section>
+
+<ul class="sellos" aria-label="Lo que nos distingue">
+    <li><span class="sello-icono" aria-hidden="true">✿</span> Pintado a mano</li>
+    <li><span class="sello-icono" aria-hidden="true">✦</span> Piezas únicas</li>
+    <li><span class="sello-icono" aria-hidden="true">❀</span> Diseños personalizados</li>
+</ul>
+
+<section class="colecciones" id="colecciones" aria-labelledby="titulo-colecciones">
+    <div class="encabezado-seccion">
+        <h2 id="titulo-colecciones">Nuestras <span class="palabras-destacadas">colecciones</span></h2>
+        <a class="enlace-flecha" href="{% url 'catalogo:todos' %}">Ver todo <span aria-hidden="true">→</span></a>
+    </div>
+
+    <div class="colecciones-grid">
+        {% for coleccion in colecciones %}
+            <article class="coleccion">
+                <a class="coleccion-enlace" href="{{ coleccion.get_absolute_url }}">
+                    <div class="marco-foto">
+                        {% if coleccion.imagen %}
+                            <img src="{{ coleccion.imagen.url }}" alt="" loading="lazy">
+                        {% endif %}
+                    </div>
+                    <h3>{{ coleccion.nombre }} <span aria-hidden="true">↗</span></h3>
+                </a>
+            </article>
+        {% endfor %}
+        <article class="coleccion">
+            <a class="coleccion-enlace" href="{% url 'catalogo:todos' %}">
+                <div class="marco-foto">
+                    <img src="{% static 'img/todos.webp' %}" alt="" loading="lazy">
+                </div>
+                <h3>Ver todo <span aria-hidden="true">↗</span></h3>
+            </a>
+        </article>
+    </div>
+</section>
+
+{% if destacados %}
+<section class="colecciones" aria-labelledby="titulo-destacados">
+    <div class="encabezado-seccion">
+        <h2 id="titulo-destacados">Piezas <span class="palabras-destacadas">destacadas</span></h2>
+    </div>
+    <ul class="productos-grid">
+        {% for producto in destacados %}
+            {% include "catalogo/_tarjeta_producto.html" %}
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
+<section class="proceso" aria-labelledby="titulo-proceso">
+    <div class="proceso-texto">
+        <p class="antetitulo">Nuestro taller</p>
+        <h2 id="titulo-proceso">
+            El arte detrás de <span class="palabras-destacadas">cada pieza</span>
+        </h2>
+        <p>
+            En nuestro taller de Bucaramanga pintamos a mano calzado,
+            bolsos y prendas. Los colibríes, las mariposas y las flores
+            que ves en nuestras colecciones nacen pincelada a pincelada.
+        </p>
+    </div>
+
+    <img class="proceso-foto"
+         src="{% static 'img/proceso-villart.webp' %}" width="1448" height="1086"
+         alt="Artesana trabajando en el taller de Villart"
+         loading="lazy">
+</section>
+
+<section class="proceso personalizacion"
+         id="personalizacion"
+         aria-labelledby="titulo-personalizacion">
+    <div class="proceso-texto">
+        <p class="antetitulo">Por encargo</p>
+        <h2 id="titulo-personalizacion">
+            Personaliza <span class="palabras-destacadas">tu pieza</span>
+        </h2>
+        <p>
+            ¿Quieres llevar contigo el retrato de tu mascota, tus flores favoritas
+            o un diseño propio? Cuéntanos qué pieza quieres personalizar y
+            envíanos una foto de referencia por WhatsApp.
+        </p>
+        <ol class="pasos">
+            <li>Elige la pieza: zapatos, bolso o prenda.</li>
+            <li>Envíanos tu idea o una foto de referencia.</li>
+            <li>Te cotizamos y la pintamos a mano para ti.</li>
+        </ol>
+        <a class="boton-portada"
+           href="{% whatsapp_url 'Hola, Villart. Me gustaría cotizar una pieza personalizada.' %}">
+            Cotiza tu diseño personalizado
+        </a>
+    </div>
+
+    <img class="proceso-foto"
+         src="{% static 'img/personalizacion.webp' %}" width="1536" height="1024"
+         alt="Bolso de Villart con un retrato de mascota pintado a mano"
+         loading="lazy">
+</section>
+
+<section class="historia" id="historia" aria-labelledby="titulo-historia">
+    <span class="adorno" aria-hidden="true">❦</span>
+    <h2 id="titulo-historia">
+        Nuestra <span class="palabras-destacadas">historia</span>
+    </h2>
+    <p>
+        Villart es una marca artesanal de Bucaramanga. Pintamos a mano
+        calzado, bolsos y prendas, inspirándonos en los colores y las
+        formas de la naturaleza colombiana. También hacemos piezas por
+        encargo, como los retratos de mascotas que nuestros clientes
+        quieren llevar consigo.
+    </p>
+    <a class="historia-enlace" href="{{ villart_instagram }}">
+        Conoce Villart en Instagram
+    </a>
+</section>
 {% endblock %}

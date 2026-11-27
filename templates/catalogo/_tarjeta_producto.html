@@ -1,0 +1,17 @@
+{% load villart %}
+<li class="producto-tarjeta">
+    <a href="{{ producto.get_absolute_url }}" class="producto-enlace">
+        <div class="marco-foto">
+            {% with foto=producto.imagen_principal %}
+                {% if foto %}
+                    <img src="{{ foto.imagen.url }}" alt="{{ foto.texto_alternativo|default:producto.nombre }}" loading="lazy">
+                {% endif %}
+            {% endwith %}
+            {% if producto.estado != "disponible" %}
+                <span class="etiqueta etiqueta-{{ producto.estado }}">{{ producto.get_estado_display }}</span>
+            {% endif %}
+        </div>
+        <h3>{{ producto.nombre }}</h3>
+        <p class="precio">{% if producto.precio %}{{ producto.precio|pesos }}{% else %}Precio a consultar{% endif %}</p>
+    </a>
+</li>

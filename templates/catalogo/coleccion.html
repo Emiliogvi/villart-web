@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% load villart %}
+
+{% block titulo %}{{ titulo }} — Villart{% endblock %}
+
+{% block whatsapp_flotante %}{% whatsapp_url mensaje_whatsapp %}{% endblock %}
+
+{% block contenido %}
+<section class="catalogo" aria-labelledby="titulo-coleccion">
+    <nav class="migas" aria-label="Ruta">
+        <a href="{% url 'paginas:inicio' %}">Inicio</a>
+        <span aria-hidden="true">/</span>
+        {% if categoria.padre %}
+            <a href="{{ categoria.padre.get_absolute_url }}">{{ categoria.padre.nombre }}</a>
+            <span aria-hidden="true">/</span>
+        {% elif categoria %}
+            <a href="{% url 'catalogo:todos' %}">Tienda</a>
+            <span aria-hidden="true">/</span>
+        {% endif %}
+        <span aria-current="page">{{ titulo }}</span>
+    </nav>
+
+    <h1 id="titulo-coleccion">{{ titulo }}</h1>
+    {% if categoria.descripcion %}<p class="catalogo-intro">{{ categoria.descripcion }}</p>{% endif %}
+
+    {% if subcategorias or hermanas %}
+        <ul class="filtros" aria-label="Filtrar">
+            {% if hermanas %}
+                <li><a href="{{ categoria.padre.get_absolute_url }}">Todo {{ categoria.padre.nombre|lower }}</a></li>
+                {% for sub in hermanas %}
+                    <li><a href="{{ sub.get_absolute_url }}"{% if sub == categoria %} aria-current="page"{% endif %}>{{ sub.nombre }}</a></li>
+                {% endfor %}
+            {% else %}
+                <li><a href="{{ request.path }}" aria-current="page">Todo</a></li>
+                {% for sub in subcategorias %}
+                    <li><a href="{{ sub.get_absolute_url }}">{{ sub.nombre }}</a></li>
+                {% endfor %}
+            {% endif %}
+        </ul>
+    {% endif %}
+
+    {% if categoria and subcategorias %}
+        <h2 class="subtitulo">Elige tu <span class="palabras-destacadas">{{ categoria.nombre|lower }}</span></h2>
+        <ul class="tipos-grid">
+            {% for sub in subcategorias %}
+                <li>
+                    <a class="tipo-enlace" href="{{ sub.get_absolute_url }}">
+                        <div class="marco-foto">
+                            {% if sub.imagen %}<img src="{{ sub.imagen.url }}" alt="" loading="lazy">{% endif %}
+                        </div>
+                        <span>{{ sub.nombre }}</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+        {% if productos %}<h2 class="subtitulo">Todas las piezas</h2>{% endif %}
+    {% endif %}
+
+    {% if productos %}
+        <ul class="productos-grid">
+            {% for producto in productos %}
+                {% include "catalogo/_tarjeta_producto.html" %}
+            {% endfor %}
+        </ul>
+    {% else %}
+        <div class="vacio">
+            <p>Estamos pintando nuevas piezas para esta colección.</p>
+            <p>Escríbenos y te mostramos lo que tenemos disponible o te hacemos una por encargo.</p>
+            <a class="boton-portada" href="{% whatsapp_url mensaje_whatsapp %}">
+                Consultar por WhatsApp
+            </a>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}
