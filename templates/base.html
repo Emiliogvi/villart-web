@@ -40,6 +40,21 @@
                 <a href="{% url 'paginas:por_mayor' %}">Por mayor</a>
                 <a href="{% url 'paginas:inicio' %}#historia">Historia</a>
             </nav>
+            <div class="herramientas">
+                <form class="buscador" action="{% url 'catalogo:buscar' %}" method="get" role="search">
+                    <label class="visualmente-oculto" for="busqueda-encabezado">Buscar por modelo o referencia</label>
+                    <input id="busqueda-encabezado" type="search" name="q" value="{{ consulta|default:'' }}"
+                           placeholder="Buscar modelo o ref." autocomplete="off">
+                    <button type="submit" aria-label="Buscar">
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="m20 20-4.2-4.2M18 11a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z"/></svg>
+                    </button>
+                </form>
+                <a class="lista-enlace" href="{% url 'catalogo:mi_lista' %}">
+                    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 20s-7.5-4.6-7.5-10.1A4.3 4.3 0 0 1 12 7.3a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></svg>
+                    <span>Mi lista</span>
+                    <span class="lista-contador" data-lista-contador hidden></span>
+                </a>
+            </div>
         </div>
     </header>
 
@@ -63,6 +78,8 @@
                     <li><a href="{% url 'catalogo:todos' %}">Todos los productos</a></li>
                     <li><a href="{% url 'paginas:inicio' %}#personalizacion">Diseños personalizados</a></li>
                     <li><a href="{% url 'paginas:por_mayor' %}">Ventas al por mayor</a></li>
+                    <li><a href="{% url 'paginas:guia_tallas' %}">Guía de tallas</a></li>
+                    <li><a href="{% url 'catalogo:mi_lista' %}">Mi lista</a></li>
                 </ul>
             </div>
 
@@ -87,5 +104,6 @@
     </a>
 
     <script src="{% static 'js/animaciones.js' %}" defer></script>
+    <script src="{% static 'js/lista.js' %}" defer></script>
 </body>
 </html>

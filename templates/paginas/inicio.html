@@ -118,6 +118,33 @@
          loading="lazy">
 </section>
 
+{% if testimonios %}
+<section class="colecciones testimonios" id="testimonios" aria-labelledby="titulo-testimonios">
+    <div class="encabezado-seccion">
+        <h2 id="titulo-testimonios">Lo que dicen <span class="palabras-destacadas">nuestras clientas</span></h2>
+    </div>
+    <ul class="testimonios-grid">
+        {% for testimonio in testimonios %}
+            <li>
+                <figure class="testimonio">
+                    {% if testimonio.foto %}
+                        <img class="testimonio-foto" src="{{ testimonio.foto.url }}"
+                             alt="{{ testimonio.nombre }} con su pieza de Villart" loading="lazy">
+                    {% endif %}
+                    <blockquote>{{ testimonio.texto|linebreaksbr }}</blockquote>
+                    <figcaption>
+                        <strong>{{ testimonio.nombre }}</strong>{% if testimonio.ciudad %} · {{ testimonio.ciudad }}{% endif %}
+                        {% if testimonio.producto and testimonio.producto.activo %}
+                            <a href="{{ testimonio.producto.get_absolute_url }}">{{ testimonio.producto.nombre }}</a>
+                        {% endif %}
+                    </figcaption>
+                </figure>
+            </li>
+        {% endfor %}
+    </ul>
+</section>
+{% endif %}
+
 <section class="historia" id="historia" aria-labelledby="titulo-historia">
     <span class="adorno" aria-hidden="true">❦</span>
     <h2 id="titulo-historia">

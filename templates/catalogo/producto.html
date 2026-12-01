@@ -63,6 +63,15 @@
                href="{% whatsapp_url mensaje_whatsapp %}">
                 {% if producto.estado == "agotado" %}Preguntar si la pueden hacer de nuevo{% else %}Pedir por WhatsApp{% endif %}
             </a>
+            <button type="button" class="boton-secundario boton-ancho boton-lista-grande"
+                    data-lista-agregar="{{ producto.slug }}" aria-pressed="false">
+                <span data-lista-texto="Guardado en mi lista ✓">Guardar en mi lista</span>
+            </button>
+            <p class="nota-lista">Junta varias piezas y envíanos una sola consulta desde <a href="{% url 'catalogo:mi_lista' %}">Mi lista</a>.</p>
+
+            {% if pide_talla %}
+                <p class="nota-talla">¿No sabes tu talla? <a href="{% url 'paginas:guia_tallas' %}">Mira la guía de tallas</a>.</p>
+            {% endif %}
 
             <ul class="producto-notas">
                 <li>Pintado a mano: cada pieza puede tener pequeñas variaciones que la hacen única.</li>

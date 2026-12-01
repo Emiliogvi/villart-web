@@ -12,6 +12,7 @@ urlpatterns = [
         TemplateView.as_view(template_name="paginas/por_mayor.html"),
         name="por_mayor",
     ),
+    path("guia-de-tallas/", views.guia_tallas, name="guia_tallas"),
     path(
         "trabaja-con-nosotros/",
         TemplateView.as_view(template_name="paginas/trabaja_con_nosotros.html"),

@@ -75,6 +75,68 @@ class CatalogoTests(TestCase):
         self.assertEqual(pesos(180000), "$ 180.000")
 
 
+class BuscadorTests(TestCase):
+    def buscar(self, texto, **kwargs):
+        return self.client.get(reverse("catalogo:buscar"), {"q": texto}, **kwargs)
+
+    def test_busca_sin_tildes_ni_mayusculas(self):
+        respuesta = self.buscar("COLIBRI")
+        self.assertContains(respuesta, "Baletas rojas con colibríes")
+
+    def test_varias_palabras_deben_coincidir_todas(self):
+        respuesta = self.buscar("tenis mariposas")
+        self.assertContains(respuesta, "Tenis con mariposas")
+        self.assertNotContains(respuesta, "Baletas rojas con colibríes</h3>")
+
+    def test_referencia_exacta_lleva_al_producto(self):
+        producto = Producto.objects.get(referencia="VIL-CAL-002")
+        for escrito in ("VIL-CAL-002", "vil cal 2", "cal-002", "CAL002"):
+            with self.subTest(escrito=escrito):
+                self.assertRedirects(self.buscar(escrito), producto.get_absolute_url())
+
+    def test_sin_resultados_invita_a_whatsapp(self):
+        respuesta = self.buscar("dinosaurio")
+        self.assertContains(respuesta, "No encontramos piezas para «dinosaurio»")
+        self.assertContains(respuesta, "Preguntar por WhatsApp")
+
+    def test_productos_ocultos_no_aparecen(self):
+        Producto.objects.filter(slug="tenis-con-mariposas").update(activo=False)
+        self.assertNotContains(self.buscar("tenis mariposas"), "Tenis con mariposas</h3>")
+
+    def test_buscador_en_todas_las_paginas(self):
+        respuesta = self.client.get(reverse("paginas:inicio"))
+        self.assertContains(respuesta, 'action="/buscar/"')
+
+
+class MiListaTests(TestCase):
+    def test_datos_de_la_lista_en_el_orden_guardado(self):
+        respuesta = self.client.get(
+            reverse("catalogo:mi_lista_datos"),
+            {"slugs": "aretes-flor-roja,no-existe,baletas-rojas-con-colibries"},
+        )
+        productos = respuesta.json()["productos"]
+        self.assertEqual([p["slug"] for p in productos], ["aretes-flor-roja", "baletas-rojas-con-colibries"])
+        self.assertEqual(productos[0]["precio_texto"], "$ 35.000")
+        self.assertFalse(productos[0]["pide_talla"])
+        self.assertTrue(productos[1]["pide_talla"])
+
+    def test_productos_ocultos_salen_de_la_lista(self):
+        Producto.objects.filter(slug="aretes-flor-roja").update(activo=False)
+        respuesta = self.client.get(reverse("catalogo:mi_lista_datos"), {"slugs": "aretes-flor-roja"})
+        self.assertEqual(respuesta.json()["productos"], [])
+
+    def test_pagina_y_botones_para_guardar(self):
+        self.assertContains(self.client.get(reverse("catalogo:mi_lista")), 'data-whatsapp="573175755506"')
+        producto = Producto.objects.get(slug="baletas-rojas-con-colibries")
+        respuesta = self.client.get(producto.get_absolute_url())
+        self.assertContains(respuesta, 'data-lista-agregar="baletas-rojas-con-colibries"')
+        self.assertContains(respuesta, "Mira la guía de tallas")
+
+    def test_accesorios_no_muestran_guia_de_tallas(self):
+        respuesta = self.client.get(reverse("catalogo:producto", args=["aretes-flor-roja"]))
+        self.assertNotContains(respuesta, "Mira la guía de tallas")
+
+
 class CompartirYBuscadoresTests(TestCase):
     def test_producto_tiene_vista_previa_para_compartir(self):
         producto = Producto.objects.get(slug="aretes-flor-roja")

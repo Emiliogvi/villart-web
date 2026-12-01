@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block titulo %}Mi lista — Villart{% endblock %}
+{% block og_titulo %}Mi lista — Villart{% endblock %}
+
+{% block contenido %}
+<section class="catalogo" aria-labelledby="titulo-lista">
+    <nav class="migas" aria-label="Ruta">
+        <a href="{% url 'paginas:inicio' %}">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Mi lista</span>
+    </nav>
+
+    <h1 id="titulo-lista">Mi <span class="palabras-destacadas">lista</span></h1>
+    <p class="catalogo-intro">
+        Guarda aquí las piezas que te gustan y envíanos una sola consulta por WhatsApp.
+        Te confirmamos precio, tiempo de elaboración y envío.
+    </p>
+
+    <div class="mi-lista" data-mi-lista
+         data-url-datos="{% url 'catalogo:mi_lista_datos' %}"
+         data-whatsapp="{{ villart_whatsapp }}">
+
+        <p class="mi-lista-cargando" data-lista-estado="cargando">Cargando tu lista…</p>
+
+        <div class="vacio" data-lista-estado="vacia" hidden>
+            <p>Tu lista está vacía.</p>
+            <p>Toca el corazón ♡ de cualquier pieza para guardarla aquí.</p>
+            <a class="boton-portada" href="{% url 'catalogo:todos' %}">Ver la tienda</a>
+        </div>
+
+        <div data-lista-estado="llena" hidden>
+            <ul class="lista-piezas" data-lista-piezas></ul>
+
+            <div class="lista-resumen">
+                <p class="lista-total" data-lista-total></p>
+                <a class="boton-portada boton-ancho" data-lista-whatsapp href="#">Enviar mi lista por WhatsApp</a>
+                <p class="nota-talla">¿Dudas con la talla? <a href="{% url 'paginas:guia_tallas' %}">Mira la guía de tallas</a>.</p>
+            </div>
+        </div>
+    </div>
+
+    <template data-lista-plantilla>
+        <li class="lista-pieza">
+            <a class="lista-foto" data-campo="enlace"><img alt="" data-campo="imagen" loading="lazy"></a>
+            <div class="lista-datos">
+                <a class="lista-nombre" data-campo="nombre"></a>
+                <p class="lista-ref" data-campo="referencia"></p>
+                <p class="precio" data-campo="precio"></p>
+                <label class="lista-talla" data-campo="talla" hidden>
+                    Talla
+                    <select>
+                        <option value="">Elegir</option>
+                        {% for talla, cm in tallas %}<option value="{{ talla }}">{{ talla }} ({{ cm }} cm)</option>{% endfor %}
+                        <option value="No aplica">No aplica</option>
+                    </select>
+                </label>
+            </div>
+            <button type="button" class="lista-quitar" data-campo="quitar">Quitar</button>
+        </li>
+    </template>
+</section>
+{% endblock %}

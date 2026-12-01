@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% load static villart %}
+
+{% block titulo %}Guía de tallas de calzado para dama — Villart{% endblock %}
+{% block descripcion %}Encuentra tu talla de calzado de dama en Colombia: tabla de tallas del 34 al 41 con el largo del pie en centímetros y cómo medirlo en casa.{% endblock %}
+{% block og_titulo %}Guía de tallas de calzado para dama — Villart{% endblock %}
+{% block whatsapp_flotante %}{% whatsapp_url 'Hola, Villart. Tengo una duda con mi talla.' %}{% endblock %}
+
+{% block contenido %}
+<section class="catalogo guia-tallas" aria-labelledby="titulo-tallas">
+    <nav class="migas" aria-label="Ruta">
+        <a href="{% url 'paginas:inicio' %}">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <a href="{% url 'catalogo:coleccion' 'calzado' %}">Calzado</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Guía de tallas</span>
+    </nav>
+
+    <h1 id="titulo-tallas">Guía de <span class="palabras-destacadas">tallas</span></h1>
+    <p class="catalogo-intro">Calzado de dama en tallas colombianas. Mide tu pie y busca en la tabla la talla que le corresponde.</p>
+
+    <div class="tallas-contenido">
+        <div>
+            <h2 class="subtitulo">Cómo medir tu pie</h2>
+            <ol class="pasos">
+                <li>Pon una hoja en el piso, junto a la pared.</li>
+                <li>Párate descalza sobre la hoja, con el talón contra la pared.</li>
+                <li>Marca con un lápiz la punta del dedo más largo.</li>
+                <li>Mide en centímetros desde el borde de la hoja hasta la marca.</li>
+            </ol>
+            <ul class="producto-notas">
+                <li>Mide los dos pies al final del día, cuando están un poco más grandes, y usa la medida mayor.</li>
+                <li>Si quedas entre dos tallas, elige la más grande.</li>
+                <li>¿Necesitas una talla fuera de la tabla? Escríbenos: también hacemos piezas por encargo.</li>
+            </ul>
+        </div>
+
+        <div class="tabla-envoltura">
+            <table class="tabla-tallas">
+                <caption>Tallas de calzado de dama (Colombia)</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Talla</th>
+                        <th scope="col">Largo del pie</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for talla, cm in tallas %}
+                        <tr>
+                            <th scope="row">{{ talla }}</th>
+                            <td>{{ cm }} cm</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            <a class="boton-portada boton-ancho" href="{% whatsapp_url 'Hola, Villart. Tengo una duda con mi talla. Mi pie mide ' %}">
+                Te ayudamos con tu talla
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% load villart %}
+
+{% block titulo %}{% if consulta %}«{{ consulta }}» — Buscar{% else %}Buscar{% endif %} — Villart{% endblock %}
+{% block og_titulo %}Buscar en Villart{% endblock %}
+
+{% block whatsapp_flotante %}{% whatsapp_url mensaje_whatsapp %}{% endblock %}
+
+{% block contenido %}
+<section class="catalogo" aria-labelledby="titulo-busqueda">
+    <nav class="migas" aria-label="Ruta">
+        <a href="{% url 'paginas:inicio' %}">Inicio</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page">Buscar</span>
+    </nav>
+
+    <h1 id="titulo-busqueda">Buscar</h1>
+
+    <form class="buscador buscador-grande" action="{% url 'catalogo:buscar' %}" method="get" role="search">
+        <label class="visualmente-oculto" for="busqueda-pagina">Buscar por modelo o referencia</label>
+        <input id="busqueda-pagina" type="search" name="q" value="{{ consulta }}"
+               placeholder="Ej.: colibrí, tenis mariposas, VIL-CAL-066" autocomplete="off">
+        <button type="submit" class="boton-portada">Buscar</button>
+    </form>
+
+    {% if consulta %}
+        <p class="resultado-conteo" role="status">
+            {% if productos %}
+                {{ productos|length }} pieza{{ productos|length|pluralize }} para «{{ consulta }}»
+            {% endif %}
+        </p>
+
+        {% if productos %}
+            <ul class="productos-grid">
+                {% for producto in productos %}
+                    {% include "catalogo/_tarjeta_producto.html" %}
+                {% endfor %}
+            </ul>
+        {% else %}
+            <div class="vacio">
+                <p>No encontramos piezas para «{{ consulta }}».</p>
+                <p>Prueba con otra palabra (colibrí, mariposa, tenis, bolso) o pregúntanos: también pintamos por encargo.</p>
+                <a class="boton-portada" href="{% whatsapp_url mensaje_whatsapp %}">Preguntar por WhatsApp</a>
+            </div>
+        {% endif %}
+    {% else %}
+        <p class="catalogo-intro">Escribe el nombre de una pieza, un motivo (colibrí, mariposa, gato…) o la referencia que aparece en cada producto.</p>
+    {% endif %}
+</section>
+{% endblock %}
