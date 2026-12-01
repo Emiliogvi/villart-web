@@ -6,6 +6,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block titulo %}Villart — Hecho a mano{% endblock %}</title>
     <meta name="description" content="{% block descripcion %}Calzado, bolsos y prendas de cuero pintados a mano en Bucaramanga. Piezas únicas y diseños personalizados.{% endblock %}">
+    {% with sitio=request.scheme|add:"://"|add:request.get_host %}
+    <link rel="canonical" href="{{ sitio }}{{ request.path }}">
+    {# Vista previa al compartir el enlace en WhatsApp, Instagram o Facebook #}
+    <meta property="og:site_name" content="Villart — Hecho a mano">
+    <meta property="og:locale" content="es_CO">
+    <meta property="og:type" content="{% block og_tipo %}website{% endblock %}">
+    <meta property="og:url" content="{{ sitio }}{{ request.path }}">
+    <meta property="og:title" content="{% block og_titulo %}Villart — Hecho a mano{% endblock %}">
+    <meta property="og:description" content="{% block og_descripcion %}Calzado, bolsos y accesorios de cuero pintados a mano en Bucaramanga. Piezas únicas y diseños personalizados.{% endblock %}">
+    <meta property="og:image" content="{% block og_imagen %}{{ sitio }}{% static 'img/portada-villart.webp' %}{% endblock %}">
+    <meta name="twitter:card" content="summary_large_image">
+    {% endwith %}
     <link rel="icon" href="{% static 'img/logo-villart.webp' %}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

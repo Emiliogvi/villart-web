@@ -75,6 +75,35 @@ class CatalogoTests(TestCase):
         self.assertEqual(pesos(180000), "$ 180.000")
 
 
+class CompartirYBuscadoresTests(TestCase):
+    def test_producto_tiene_vista_previa_para_compartir(self):
+        producto = Producto.objects.get(slug="aretes-flor-roja")
+        respuesta = self.client.get(producto.get_absolute_url())
+        self.assertContains(respuesta, '<meta property="og:type" content="product">')
+        self.assertContains(respuesta, f'<meta property="og:title" content="{producto.nombre} · $ 35.000 — Villart">')
+        foto = producto.imagen_principal.imagen.url
+        self.assertContains(respuesta, f'<meta property="og:image" content="http://testserver{foto}">')
+        self.assertContains(respuesta, f'<link rel="canonical" href="http://testserver{producto.get_absolute_url()}">')
+
+    def test_inicio_usa_la_portada_al_compartir(self):
+        respuesta = self.client.get(reverse("paginas:inicio"))
+        self.assertContains(respuesta, 'content="http://testserver/static/img/portada-villart.webp"')
+
+    def test_sitemap_lista_productos_y_colecciones(self):
+        respuesta = self.client.get("/sitemap.xml")
+        self.assertEqual(respuesta.status_code, 200)
+        self.assertContains(respuesta, "http://testserver/producto/aretes-flor-roja/")
+        self.assertContains(respuesta, "http://testserver/colecciones/tenis/")
+        Producto.objects.filter(slug="aretes-flor-roja").update(activo=False)
+        self.assertNotContains(self.client.get("/sitemap.xml"), "/producto/aretes-flor-roja/")
+
+    def test_robots_apunta_al_sitemap(self):
+        respuesta = self.client.get("/robots.txt")
+        self.assertEqual(respuesta["Content-Type"], "text/plain")
+        self.assertContains(respuesta, "Disallow: /admin/")
+        self.assertContains(respuesta, "Sitemap: http://testserver/sitemap.xml")
+
+
 @override_settings(MEDIA_ROOT="/tmp/villart-test-media")
 class OptimizarImagenTests(TestCase):
     def test_foto_grande_se_reduce_y_pasa_a_webp(self):

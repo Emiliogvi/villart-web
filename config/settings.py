@@ -34,6 +34,16 @@ ALLOWED_HOSTS = [
     if h.strip()
 ]
 
+# HTTPS en producción. Se activa con DJANGO_HTTPS=1 (en el archivo WSGI de
+# PythonAnywhere) solo cuando el certificado del dominio ya funciona; si se
+# activa antes, el sitio queda redirigiendo a una dirección https rota.
+# PythonAnywhere avisa a Django con esta cabecera cuando la visita llegó por https.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+if os.environ.get("DJANGO_HTTPS") == "1":
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+
 
 # Application definition
 
@@ -44,6 +54,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.sitemaps',
     "paginas.apps.PaginasConfig",
     "catalogo.apps.CatalogoConfig",
 ]

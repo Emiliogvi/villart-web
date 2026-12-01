@@ -4,6 +4,11 @@
 {% block titulo %}{{ producto.nombre }} — Villart{% endblock %}
 {% block descripcion %}{{ producto.descripcion|default:"Pieza pintada a mano por Villart en Bucaramanga."|truncatechars:155 }}{% endblock %}
 
+{% block og_tipo %}product{% endblock %}
+{% block og_titulo %}{{ producto.nombre }}{% if producto.precio %} · {{ producto.precio|pesos }}{% endif %} — Villart{% endblock %}
+{% block og_descripcion %}{{ producto.descripcion|default:"Pieza pintada a mano por Villart en Bucaramanga."|truncatechars:155 }}{% endblock %}
+{% block og_imagen %}{% with foto=producto.imagen_principal %}{% if foto %}{{ sitio }}{{ foto.imagen.url }}{% else %}{{ block.super }}{% endif %}{% endwith %}{% endblock %}
+
 {% block whatsapp_flotante %}{% whatsapp_url mensaje_whatsapp %}{% endblock %}
 
 {% block contenido %}
