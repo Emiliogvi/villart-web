@@ -153,8 +153,9 @@ VILLART_WHATSAPP = os.environ.get("VILLART_WHATSAPP", "573175755506")
 VILLART_INSTAGRAM = "https://www.instagram.com/villart_hechoamano/"
 VILLART_INSTAGRAM_MENSAJES = "https://ig.me/m/villart_hechoamano"
 
-# Mientras el WhatsApp de Villart esté bloqueado, todos los botones de WhatsApp
-# llevan a los mensajes directos de Instagram y la página muestra un aviso.
-# Para volver a WhatsApp: variable de entorno VILLART_WHATSAPP_ACTIVO=si
-# (o cambiar "no" por "si" aquí abajo).
-VILLART_WHATSAPP_ACTIVO = os.environ.get("VILLART_WHATSAPP_ACTIVO", "no").strip().lower() in ("si", "sí", "1", "true")
+# Si el WhatsApp de Villart vuelve a quedar fuera de servicio, se apaga aquí:
+# todos los botones de WhatsApp pasan a llevar a los mensajes directos de
+# Instagram y la página muestra un aviso arriba.
+# Para apagarlo: variable de entorno VILLART_WHATSAPP_ACTIVO=no
+# (o cambiar "si" por "no" aquí abajo).
+VILLART_WHATSAPP_ACTIVO = os.environ.get("VILLART_WHATSAPP_ACTIVO", "si").strip().lower() in ("si", "sí", "1", "true")
