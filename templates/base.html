@@ -39,6 +39,7 @@
                 <a href="{% url 'paginas:inicio' %}#personalizacion">Personaliza</a>
                 <a href="{% url 'paginas:por_mayor' %}">Por mayor</a>
                 <a href="{% url 'paginas:inicio' %}#historia">Historia</a>
+                <a href="{% url 'paginas:inicio' %}#visitanos">Visítanos</a>
             </nav>
             <div class="herramientas">
                 <form class="buscador" action="{% url 'catalogo:buscar' %}" method="get" role="search">
@@ -76,7 +77,12 @@
                     <img src="{% static 'img/logo-villart.webp' %}" width="480" height="320"
                          alt="Villart — Hecho a mano, inicio" loading="lazy">
                 </a>
-                <p>Artículos en cuero pintados a mano.<br>Bucaramanga, Santander</p>
+                <p>Artículos en cuero pintados a mano.</p>
+                <address class="pie-direccion">
+                    <a href="{{ tienda.como_llegar }}" target="_blank" rel="noopener">
+                        {{ tienda.direccion }}, {{ tienda.barrio }}<br>{{ tienda.ciudad }}, {{ tienda.departamento }}
+                    </a>
+                </address>
             </div>
 
             <div>
@@ -95,6 +101,7 @@
                 <ul class="pie-enlaces">
                     <li><a href="{% whatsapp_url %}">Escríbenos por {{ canal_contacto }}</a></li>
                     <li><a href="{{ villart_instagram }}">Síguenos en Instagram</a></li>
+                    <li><a href="{% url 'paginas:inicio' %}#visitanos">Visita la tienda</a></li>
                     <li><a href="{% url 'paginas:trabaja' %}">Trabaja con nosotros</a></li>
                 </ul>
             </div>

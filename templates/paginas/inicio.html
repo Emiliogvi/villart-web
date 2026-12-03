@@ -145,6 +145,78 @@
 </section>
 {% endif %}
 
+<section class="proceso visitanos" id="visitanos" aria-labelledby="titulo-visitanos">
+    <div class="proceso-texto">
+        <p class="antetitulo">Tienda física</p>
+        <h2 id="titulo-visitanos">
+            Visítanos en <span class="palabras-destacadas">{{ tienda.ciudad }}</span>
+        </h2>
+        <p>
+            Ven a conocer nuestras piezas en persona, medírtelas y ver de cerca
+            cada pincelada.
+        </p>
+        <address class="direccion-tienda">
+            <strong>{{ tienda.direccion }}</strong><br>
+            {{ tienda.barrio }}<br>
+            {{ tienda.ciudad }}, {{ tienda.departamento }}
+        </address>
+        <dl class="horario-tienda" aria-label="Horario de atención">
+            {% for franja in tienda.horario %}
+                <div>
+                    <dt>{{ franja.dias }}</dt>
+                    <dd>{{ franja.horas }}</dd>
+                </div>
+            {% endfor %}
+        </dl>
+        <div class="acciones">
+            <a class="boton-portada" href="{{ tienda.como_llegar }}" target="_blank" rel="noopener">
+                Cómo llegar con Google Maps
+            </a>
+            <a class="boton-secundario" href="{{ tienda.waze }}" target="_blank" rel="noopener">
+                Abrir en Waze
+            </a>
+        </div>
+    </div>
+
+    <img class="foto-tienda"
+         src="{% static 'img/tienda-villart.webp' %}" width="795" height="1192"
+         alt="Fachada de la tienda Villart: vitrina de vidrio con maniquíes, bolsos y camisas pintadas a mano, bajo una buganvilia"
+         loading="lazy">
+
+    <div class="mapa-marco">
+        <iframe src="{{ tienda.mapa_embebido }}"
+                title="Mapa: tienda Villart en {{ tienda.direccion }}, {{ tienda.barrio }}, {{ tienda.ciudad }}"
+                loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+</section>
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "Store",
+    "name": "Villart — Hecho a mano",
+    "image": "{{ request.scheme }}://{{ request.get_host }}{% static 'img/tienda-villart.webp' %}",
+    "url": "{{ request.scheme }}://{{ request.get_host }}/",
+    "sameAs": ["{{ villart_instagram }}"],
+    "telephone": "+{{ villart_whatsapp }}",
+    "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "{{ tienda.direccion }}, {{ tienda.barrio }}",
+        "addressLocality": "{{ tienda.ciudad }}",
+        "addressRegion": "{{ tienda.departamento }}",
+        "addressCountry": "CO"
+    },
+    "openingHoursSpecification": [{% for franja in tienda.horario_google %}
+        {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [{% for dia in franja.dias_google %}"{{ dia }}"{% if not forloop.last %}, {% endif %}{% endfor %}],
+            "opens": "{{ franja.abre }}",
+            "closes": "{{ franja.cierra }}"
+        }{% if not forloop.last %},{% endif %}{% endfor %}
+    ]
+}
+</script>
+
 <section class="historia" id="historia" aria-labelledby="titulo-historia">
     <span class="adorno" aria-hidden="true">❦</span>
     <h2 id="titulo-historia">

@@ -25,7 +25,9 @@
 }
 
 html {
-    scroll-padding-top: 7rem;
+    /* Deja espacio para el encabezado fijo al saltar a #visitanos, #historia…
+       En celular el menú ocupa dos líneas más el buscador, por eso es más alto. */
+    scroll-padding-top: 13.5rem;
     scroll-behavior: smooth;
 }
 
@@ -534,6 +536,77 @@ a {
     font-weight: 600;
 }
 
+/* Tienda física: dirección y mapa */
+
+.direccion-tienda {
+    margin-top: 1.5rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--acento);
+    font-style: normal;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+.horario-tienda {
+    display: grid;
+    gap: 0.45rem;
+    margin: 1.25rem 0 0;
+    font-size: 0.95rem;
+}
+
+.horario-tienda div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 0.6rem;
+}
+
+.horario-tienda dt {
+    min-width: 9.5rem;
+    font-weight: 700;
+}
+
+.horario-tienda dd {
+    margin: 0;
+    color: var(--texto-suave);
+}
+
+.foto-tienda {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: center 70%;
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.mapa-marco {
+    overflow: hidden;
+    border-radius: var(--radio);
+    background: var(--fondo-suave);
+    box-shadow: var(--sombra);
+    aspect-ratio: 4 / 3;
+}
+
+.mapa-marco iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.pie-direccion {
+    margin-top: 0.75rem;
+    font-style: normal;
+    font-size: 0.9rem;
+}
+
+.pie-direccion a {
+    color: inherit;
+    text-underline-offset: 0.25em;
+}
+
 .historia {
     padding-block: 4rem;
     text-align: center;
@@ -846,6 +919,10 @@ a {
 /* Tableta y escritorio */
 
 @media (min-width: 48rem) {
+    html {
+        scroll-padding-top: 7rem;
+    }
+
     .encabezado-interno {
         flex-direction: row;
         justify-content: space-between;
@@ -879,6 +956,15 @@ a {
 
     .personalizacion .proceso-texto {
         order: 2;
+    }
+
+    .visitanos {
+        align-items: start;
+    }
+
+    .visitanos .mapa-marco {
+        grid-column: 1 / -1;
+        aspect-ratio: 21 / 8;
     }
 
     .colecciones-grid,

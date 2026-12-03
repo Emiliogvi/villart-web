@@ -153,6 +153,20 @@ VILLART_WHATSAPP = os.environ.get("VILLART_WHATSAPP", "573175755506")
 VILLART_INSTAGRAM = "https://www.instagram.com/villart_hechoamano/"
 VILLART_INSTAGRAM_MENSAJES = "https://ig.me/m/villart_hechoamano"
 
+# Tienda física (se usa en la sección «Visítanos», el pie de página y el mapa)
+VILLART_DIRECCION = "Calle 51 # 15-90"
+VILLART_BARRIO = "Barrio San Miguel"
+VILLART_CIUDAD = "Bucaramanga"
+VILLART_DEPARTAMENTO = "Santander"
+
+# Horario de la tienda: (días, horas que ve el cliente, días para Google, abre, cierra)
+VILLART_HORARIO = [
+    ("Lunes a viernes", "9:00 a. m. a 6:00 p. m. · jornada continua",
+     ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "09:00", "18:00"),
+    ("Sábados", "9:00 a. m. a 2:00 p. m.", ["Saturday"], "09:00", "14:00"),
+    ("Domingos y festivos", "Cerrado", [], "", ""),
+]
+
 # Si el WhatsApp de Villart vuelve a quedar fuera de servicio, se apaga aquí:
 # todos los botones de WhatsApp pasan a llevar a los mensajes directos de
 # Instagram y la página muestra un aviso arriba.
