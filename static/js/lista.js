@@ -1,4 +1,4 @@
-// «Mi lista»: las piezas que la persona guarda para consultar por WhatsApp.
+// «Mi lista»: las piezas que la persona guarda para consultar por WhatsApp (o Instagram).
 // Se guarda solo en su navegador (localStorage): no necesita cuenta ni pagos.
 
 const CLAVE = "villart-lista";
@@ -70,7 +70,10 @@ if (contenedor) {
     const plantilla = document.querySelector("[data-lista-plantilla]");
     const piezas = contenedor.querySelector("[data-lista-piezas]");
     const total = contenedor.querySelector("[data-lista-total]");
-    const enlaceWhatsapp = contenedor.querySelector("[data-lista-whatsapp]");
+    const enlaceEnviar = contenedor.querySelector("[data-lista-enviar]");
+    const avisoCopiado = contenedor.querySelector("[data-lista-copiado]");
+    const porInstagram = contenedor.dataset.contacto === "instagram";
+    let mensaje = "";
     const formatoPesos = new Intl.NumberFormat("es-CO", { maximumFractionDigits: 0 });
     let productos = [];
 
@@ -96,9 +99,50 @@ if (contenedor) {
             const talla = tallas[p.slug] && tallas[p.slug] !== "No aplica" ? ` · talla ${tallas[p.slug]}` : "";
             return `${i + 1}. ${p.nombre} (ref. ${p.referencia})${talla} · ${p.precio_texto}`;
         });
-        const mensaje = ["Hola, Villart. Me interesan estas piezas:", ...lineas].join("\n");
-        enlaceWhatsapp.href = `https://wa.me/${contenedor.dataset.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+        mensaje = ["Hola, Villart. Me interesan estas piezas:", ...lineas].join("\n");
+        if (!porInstagram) {
+            enlaceEnviar.href = `${contenedor.dataset.contactoUrl}?text=${encodeURIComponent(mensaje)}`;
+        }
     };
+
+    // Instagram no deja llevar el mensaje escrito: se copia la lista para que la persona la pegue.
+    if (porInstagram) {
+        // Copia en el mismo toque, antes de que se abra Instagram (si no, algunos
+        // navegadores ya no dejan copiar porque la página perdió el foco).
+        const copiarAlToque = (texto) => {
+            const area = document.createElement("textarea");
+            area.value = texto;
+            area.setAttribute("readonly", "");
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.append(area);
+            area.select();
+            area.setSelectionRange(0, texto.length);
+            let copiado = false;
+            try {
+                copiado = document.execCommand("copy");
+            } catch {
+                copiado = false;
+            }
+            area.remove();
+            return copiado;
+        };
+
+        enlaceEnviar.addEventListener("click", async () => {
+            let copiado = copiarAlToque(mensaje);
+            if (!copiado && navigator.clipboard) {
+                try {
+                    await navigator.clipboard.writeText(mensaje);
+                    copiado = true;
+                } catch {
+                    copiado = false;
+                }
+            }
+            avisoCopiado.textContent = copiado
+                ? "¡Lista copiada! Pégala en el chat de Instagram de Villart."
+                : "No pudimos copiar tu lista. Escríbenos en Instagram las referencias que te interesan.";
+        });
+    }
 
     const dibujar = () => {
         const lista = leerLista();

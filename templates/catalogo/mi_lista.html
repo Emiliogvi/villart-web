@@ -13,13 +13,14 @@
 
     <h1 id="titulo-lista">Mi <span class="palabras-destacadas">lista</span></h1>
     <p class="catalogo-intro">
-        Guarda aquí las piezas que te gustan y envíanos una sola consulta por WhatsApp.
+        Guarda aquí las piezas que te gustan y envíanos una sola consulta por {{ canal_contacto }}.
         Te confirmamos precio, tiempo de elaboración y envío.
     </p>
 
     <div class="mi-lista" data-mi-lista
          data-url-datos="{% url 'catalogo:mi_lista_datos' %}"
-         data-whatsapp="{{ villart_whatsapp }}">
+         data-contacto="{% if whatsapp_activo %}whatsapp{% else %}instagram{% endif %}"
+         data-contacto-url="{{ contacto_url }}">
 
         <p class="mi-lista-cargando" data-lista-estado="cargando">Cargando tu lista…</p>
 
@@ -34,7 +35,15 @@
 
             <div class="lista-resumen">
                 <p class="lista-total" data-lista-total></p>
-                <a class="boton-portada boton-ancho" data-lista-whatsapp href="#">Enviar mi lista por WhatsApp</a>
+                {% if whatsapp_activo %}
+                <a class="boton-portada boton-ancho" data-lista-enviar href="#">Enviar mi lista por WhatsApp</a>
+                {% else %}
+                <a class="boton-portada boton-ancho" data-lista-enviar href="{{ contacto_url }}"
+                   target="_blank" rel="noopener">Copiar mi lista y abrir Instagram</a>
+                <p class="nota-talla" data-lista-copiado role="status">
+                    Al tocar el botón copiamos tu lista; solo tienes que pegarla en el chat de Instagram.
+                </p>
+                {% endif %}
                 <p class="nota-talla">¿Dudas con la talla? <a href="{% url 'paginas:guia_tallas' %}">Mira la guía de tallas</a>.</p>
             </div>
         </div>

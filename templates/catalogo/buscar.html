@@ -40,7 +40,7 @@
             <div class="vacio">
                 <p>No encontramos piezas para «{{ consulta }}».</p>
                 <p>Prueba con otra palabra (colibrí, mariposa, tenis, bolso) o pregúntanos: también pintamos por encargo.</p>
-                <a class="boton-portada" href="{% whatsapp_url mensaje_whatsapp %}">Preguntar por WhatsApp</a>
+                <a class="boton-portada" href="{% whatsapp_url mensaje_whatsapp %}">Preguntar por {{ canal_contacto }}</a>
             </div>
         {% endif %}
     {% else %}

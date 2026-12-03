@@ -27,6 +27,7 @@ class CatalogoTests(TestCase):
         self.assertContains(respuesta, "Tenis con mariposas")
         self.assertNotContains(respuesta, "Baletas rojas con colibríes</h3>")
 
+    @override_settings(VILLART_WHATSAPP_ACTIVO=True)
     def test_coleccion_vacia_invita_a_whatsapp(self):
         respuesta = self.client.get(reverse("catalogo:coleccion", args=["ropa"]))
         self.assertContains(respuesta, "Consultar por WhatsApp")
@@ -36,6 +37,7 @@ class CatalogoTests(TestCase):
         respuesta = self.client.get(reverse("catalogo:producto", args=["tenis-con-mariposas"]))
         self.assertEqual(respuesta.status_code, 404)
 
+    @override_settings(VILLART_WHATSAPP_ACTIVO=True)
     def test_detalle_producto_y_mensaje_whatsapp(self):
         respuesta = self.client.get(reverse("catalogo:producto", args=["baletas-rojas-con-colibries"]))
         self.assertContains(respuesta, "VIL-CAL-002")
@@ -94,6 +96,7 @@ class BuscadorTests(TestCase):
             with self.subTest(escrito=escrito):
                 self.assertRedirects(self.buscar(escrito), producto.get_absolute_url())
 
+    @override_settings(VILLART_WHATSAPP_ACTIVO=True)
     def test_sin_resultados_invita_a_whatsapp(self):
         respuesta = self.buscar("dinosaurio")
         self.assertContains(respuesta, "No encontramos piezas para «dinosaurio»")
@@ -106,6 +109,11 @@ class BuscadorTests(TestCase):
     def test_buscador_en_todas_las_paginas(self):
         respuesta = self.client.get(reverse("paginas:inicio"))
         self.assertContains(respuesta, 'action="/buscar/"')
+
+    def test_css_y_js_llevan_version_para_no_quedar_en_cache(self):
+        respuesta = self.client.get(reverse("paginas:inicio"))
+        self.assertRegex(respuesta.content.decode(), r'/static/css/styles\.css\?v=\d+"')
+        self.assertRegex(respuesta.content.decode(), r'/static/js/lista\.js\?v=\d+"')
 
 
 class MiListaTests(TestCase):
@@ -126,7 +134,8 @@ class MiListaTests(TestCase):
         self.assertEqual(respuesta.json()["productos"], [])
 
     def test_pagina_y_botones_para_guardar(self):
-        self.assertContains(self.client.get(reverse("catalogo:mi_lista")), 'data-whatsapp="573175755506"')
+        with self.settings(VILLART_WHATSAPP_ACTIVO=True):
+            self.assertContains(self.client.get(reverse("catalogo:mi_lista")), 'data-contacto-url="https://wa.me/573175755506"')
         producto = Producto.objects.get(slug="baletas-rojas-con-colibries")
         respuesta = self.client.get(producto.get_absolute_url())
         self.assertContains(respuesta, 'data-lista-agregar="baletas-rojas-con-colibries"')
@@ -135,6 +144,36 @@ class MiListaTests(TestCase):
     def test_accesorios_no_muestran_guia_de_tallas(self):
         respuesta = self.client.get(reverse("catalogo:producto", args=["aretes-flor-roja"]))
         self.assertNotContains(respuesta, "Mira la guía de tallas")
+
+
+@override_settings(VILLART_WHATSAPP_ACTIVO=False)
+class WhatsappBloqueadoTests(TestCase):
+    """Mientras WhatsApp está fuera de servicio, todo lleva a los mensajes de Instagram."""
+
+    def test_botones_llevan_a_instagram(self):
+        respuesta = self.client.get(reverse("catalogo:producto", args=["baletas-rojas-con-colibries"]))
+        self.assertNotContains(respuesta, "wa.me/")
+        self.assertContains(respuesta, 'href="https://ig.me/m/villart_hechoamano"')
+        self.assertContains(respuesta, "Pedir por Instagram")
+        self.assertContains(respuesta, 'aria-label="Escríbenos por Instagram"')
+
+    def test_aviso_en_todas_las_paginas(self):
+        for url in (reverse("paginas:inicio"), reverse("paginas:por_mayor"), reverse("catalogo:todos")):
+            with self.subTest(url=url):
+                respuesta = self.client.get(url)
+                self.assertContains(respuesta, "Nuestro WhatsApp está temporalmente fuera de servicio")
+                self.assertNotContains(respuesta, "wa.me/")
+
+    def test_mi_lista_copia_y_abre_instagram(self):
+        respuesta = self.client.get(reverse("catalogo:mi_lista"))
+        self.assertContains(respuesta, 'data-contacto="instagram"')
+        self.assertContains(respuesta, "Copiar mi lista y abrir Instagram")
+
+    @override_settings(VILLART_WHATSAPP_ACTIVO=True)
+    def test_con_whatsapp_activo_no_hay_aviso(self):
+        respuesta = self.client.get(reverse("paginas:inicio"))
+        self.assertNotContains(respuesta, "temporalmente fuera de servicio")
+        self.assertContains(respuesta, "wa.me/573175755506")
 
 
 class CompartirYBuscadoresTests(TestCase):

@@ -61,7 +61,7 @@
 
             <a class="boton-portada boton-ancho"
                href="{% whatsapp_url mensaje_whatsapp %}">
-                {% if producto.estado == "agotado" %}Preguntar si la pueden hacer de nuevo{% else %}Pedir por WhatsApp{% endif %}
+                {% if producto.estado == "agotado" %}Preguntar si la pueden hacer de nuevo{% else %}Pedir por {{ canal_contacto }}{% endif %}
             </a>
             <button type="button" class="boton-secundario boton-ancho boton-lista-grande"
                     data-lista-agregar="{{ producto.slug }}" aria-pressed="false">
